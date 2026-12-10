@@ -124,7 +124,6 @@ static int mnt_alloc_id(struct mount *mnt)
 
 static void mnt_free_id(struct mount *mnt)
 {
-
 	ida_free(&mnt_id_ida, mnt->mnt_id);
 }
 
@@ -133,7 +132,6 @@ static void mnt_free_id(struct mount *mnt)
  */
 static int mnt_alloc_group_id(struct mount *mnt)
 {
-
 	int res = ida_alloc_min(&mnt_group_ida, 1, GFP_KERNEL);
 
 	if (res < 0)
@@ -953,7 +951,6 @@ struct vfsmount *vfs_create_mount(struct fs_context *fc)
 	sb = fc->root->d_sb;
 
 	mnt = alloc_vfsmnt(fc->source ?: "none");
-	
 	if (!mnt)
 		return ERR_PTR(-ENOMEM);
 
@@ -1047,9 +1044,7 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
 	struct mount *mnt;
 	int err;
 
-
 	mnt = alloc_vfsmnt(old->mnt_devname);
-
 	if (!mnt)
 		return ERR_PTR(-ENOMEM);
 
@@ -3424,7 +3419,6 @@ struct mnt_namespace *copy_mnt_ns(unsigned long flags, struct mnt_namespace *ns,
 	copy_flags = CL_COPY_UNBINDABLE | CL_EXPIRE;
 	if (user_ns != ns->user_ns)
 		copy_flags |= CL_SHARED_TO_SLAVE;
-
 	new = copy_tree(old, old->mnt.mnt_root, copy_flags);
 	if (IS_ERR(new)) {
 		namespace_unlock();
@@ -4209,4 +4203,3 @@ const struct proc_ns_operations mntns_operations = {
 	.install	= mntns_install,
 	.owner		= mntns_owner,
 };
-
